@@ -11,7 +11,7 @@ permissions:
 concurrency:
   #Group the workflow runs by workflow name and branch name, so that only one run per branch is allowed at a time.
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: {{github.event_name == 'pull_request'}}
+  cancel-in-progress: ${{github.event_name == 'pull_request'}}
 
 jobs:
   test:
