@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  #Group the workflow runs by workflow name and branch name, so that only one run per branch is allowed at a time.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{github.event_name == 'pull_request'}}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,5 +22,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+
+          #Save the downloaded libraries in a cache
+          
           cache: maven
       - run: ./mvnw -B verify
+      - name: Upload test reports
+        if  : always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
