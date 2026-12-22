@@ -24,6 +24,7 @@ jobs:
           java-version: 25
 
           #Save the downloaded libraries in a cache
+          #test
           cache: maven
       - run: ./mvnw -B verify
       - name: Upload test reports
